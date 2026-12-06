@@ -35,15 +35,18 @@ uname -m
 
 | `uname -m` says | Download | Typical computers |
 |---|---|---|
-| `x86_64` | `linux-mentor-linux-amd64.zip` | Windows PCs (WSL, VirtualBox, VMware), Intel Macs, most Linux laptops |
-| `aarch64` | `linux-mentor-linux-arm64.zip` | Linux VMs on Apple Silicon Macs (M1 to M4) in UTM, Parallels or VMware Fusion; Raspberry Pi 5 |
+| `x86_64` | [linux-mentor-linux-amd64.zip](https://github.com/KatherineKarpova/Linux-Mentor/releases/latest/download/linux-mentor-linux-amd64.zip) | Windows PCs (WSL, VirtualBox, VMware), Intel Macs, most Linux laptops |
+| `aarch64` | [linux-mentor-linux-arm64.zip](https://github.com/KatherineKarpova/Linux-Mentor/releases/latest/download/linux-mentor-linux-arm64.zip) | Linux VMs on Apple Silicon Macs (M1 to M4) in UTM, Parallels or VMware Fusion; Raspberry Pi 5 |
 
 If you pick the wrong one, the installer stops and tells you which to download. Nothing is changed.
 
-Unzip it by double-clicking it in your file manager, or in a terminal (use `arm64` in place of `amd64` if that's the one you downloaded):
+Click the link in the table to download it, then unzip it by double-clicking it in your file manager.
+
+Or, with no browser (handy in a VM), download and unzip it in a terminal. Use `arm64` in place of `amd64` in both lines if that's the one you need:
 
 ```bash
 cd ~/Downloads
+curl -LO https://github.com/KatherineKarpova/Linux-Mentor/releases/latest/download/linux-mentor-linux-amd64.zip
 unzip linux-mentor-linux-amd64.zip
 ```
 

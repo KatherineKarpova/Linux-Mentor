@@ -96,6 +96,15 @@ It should print `OK`.
 
 **`run-mentor: command not found` or `agy: command not found`**: open a new terminal. The installer adds `~/.local/bin` to your PATH in `~/.bashrc`, and only new terminals see it.
 
+**Can't download inside your VM** (GitHub won't load, or the VM's browser is broken): download the zip on your main computer instead, then move it into the VM.
+
+- **VirtualBox**: in the VM's window, use Devices → Shared Folders to share a folder, or drag the zip in (needs Guest Additions, with Devices → Drag and Drop set to Bidirectional).
+- **VMware**: drag the zip in, or share a folder (needs VMware Tools).
+- **UTM or Parallels on a Mac**: share a folder in the VM's settings, or drag the zip in.
+- **Any VM**: copy it to a USB stick and connect the stick to the VM.
+
+Then unzip and install it as in steps 2 and 3. The VM still needs internet for `agy` (sign-in opens a browser) and for the window's libraries. To check, run `ping -c 3 google.com` in the VM. If that fails too, fix the VM's network first. In VirtualBox, set Settings → Network → Adapter 1 to "NAT".
+
 **`unzip: command not found`**: run `sudo apt install unzip` (Ubuntu) or `sudo dnf install unzip` (Fedora), or unzip it from your file manager instead.
 
 **The window is blank or white (common in VirtualBox)**: `run-mentor` and the session hook already switch WebKit to a safe renderer in virtual machines. If the window is still blank, turn off **3D acceleration** in the VM's Display settings, or run:

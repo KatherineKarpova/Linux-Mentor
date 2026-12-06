@@ -95,6 +95,19 @@ jobs:
           GH_REPO: ${{ github.repository }}
           TAG: ${{ github.ref_name }}
         run: |
+          # shown at the top of the release page, above the generated list of changes
+          cat > notes.md <<'EOF'
+          ## Which download?
+
+          Run `uname -m` in your Linux terminal (or Linux VM):
+
+          | `uname -m` says | Download |
+          |---|---|
+          | `x86_64` | **linux-mentor-linux-amd64.zip** (Windows PCs with WSL, VirtualBox or VMware; Intel Macs; most Linux laptops) |
+          | `aarch64` | **linux-mentor-linux-arm64.zip** (Linux VMs on Apple Silicon Macs; Raspberry Pi 5) |
+
+          Then: `unzip` it, run `bash linux-mentor/install.sh`, and see [INSTALL.md](https://github.com/${{ github.repository }}/blob/main/INSTALL.md) for the full steps.
+          EOF
           gh release view "$TAG" >/dev/null 2>&1 \
-            || gh release create "$TAG" --title "Linux Mentor $TAG" --generate-notes
+            || gh release create "$TAG" --title "Linux Mentor $TAG" --notes-file notes.md --generate-notes
           gh release upload "$TAG" dist/* --clobber

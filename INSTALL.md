@@ -27,7 +27,20 @@ curl -fsSL https://antigravity.google/cli/install.sh | bash
 
 Open a new terminal, run `agy`, follow the sign-in steps in your browser, then quit `agy` (Ctrl+D).
 
-**2. Download Linux Mentor** from the [latest release](https://github.com/KatherineKarpova/Linux-Mentor/releases/latest) (`linux-mentor-linux-amd64.zip`) and unzip it. Double-clicking it in your file manager works, or in a terminal:
+**2. Download Linux Mentor** from the [latest release](https://github.com/KatherineKarpova/Linux-Mentor/releases/latest). There are two zips, one for each kind of processor. To find out which one you need, run this in your Linux terminal:
+
+```bash
+uname -m
+```
+
+| `uname -m` says | Download | Typical computers |
+|---|---|---|
+| `x86_64` | `linux-mentor-linux-amd64.zip` | Windows PCs (WSL, VirtualBox, VMware), Intel Macs, most Linux laptops |
+| `aarch64` | `linux-mentor-linux-arm64.zip` | Linux VMs on Apple Silicon Macs (M1 to M4) in UTM, Parallels or VMware Fusion; Raspberry Pi 5 |
+
+If you pick the wrong one, the installer stops and tells you which to download. Nothing is changed.
+
+Unzip it by double-clicking it in your file manager, or in a terminal (use `arm64` in place of `amd64` if that's the one you downloaded):
 
 ```bash
 cd ~/Downloads
